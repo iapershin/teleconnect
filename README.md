@@ -43,7 +43,7 @@ teleconnect [flags]
 | `--kubeconfig` | `-k`  | Path to kubeconfig file                       | `$KUBECONFIG` or `~/.kube/config` |
 | `--namespace`  | `-n`  | Kubernetes namespace                          | From current context              |
 | `--cluster`    | `-c`  | Kubernetes cluster name                       | From current context              |
-| `--also-proxy` |       | Additional CIDR to proxy                      | `10.0.0.0/8` *(default)*          |
+| `--also-proxy` |       | Additional CIDR to proxy                      | ---                               |
 
 Example:
 
