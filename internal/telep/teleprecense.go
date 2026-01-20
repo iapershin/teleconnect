@@ -24,8 +24,14 @@ func Connect(ctx context.Context, opts ConnectOptions) error {
 		"--context", opts.Cluster,
 		"--mapped-namespaces", opts.Namespace,
 		"-n", opts.Namespace,
-		"--also-proxy", opts.AlsoProxy,
 	}
+
+	if opts.AlsoProxy != "" {
+		connectArgs = append(connectArgs, []string{"--also-proxy", opts.AlsoProxy}...)
+	}
+
+	log.Info(fmt.Sprintf("Connecting to cluster %s namespace: %s", opts.Cluster, opts.Namespace))
+
 	err := executor.RunCommand(ctx,
 		telepresenceBinary,
 		connectArgs,
@@ -34,7 +40,8 @@ func Connect(ctx context.Context, opts ConnectOptions) error {
 	if err != nil {
 		return fmt.Errorf("failed to start telepresence session: %w", err)
 	}
-	log.LogSuccess("Telepresence connected successfully")
+
+	log.Success("Telepresence connected successfully")
 	return nil
 }
 

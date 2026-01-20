@@ -2,47 +2,35 @@ package cli
 
 import (
 	"context"
-	"fmt"
 
 	"github.com/spf13/cobra"
 )
 
 const (
-	defaultAlsoProxyCIDR = "10.0.0.0/8"
+	cmdTeleconnect      = "teleconnect"
+	cmdTeleconnectShort = "Establish a Telepresence connection"
+	cmdTeleconnectLong  = `Establish a Telepresence connection to a specified Kubernetes namespace.
+If no namespace is specified, the current context's namespace from kubeconfig is used.
+Optionally, you can switch kubectl contexts based on a provided suffix.`
 )
 
 func Execute(ctx context.Context) error {
-	var (
-		namespace      string
-		cluster        string
-		kubeconfigPath string
-		alsoProxy      string
-	)
-
+	flags := newFlagValues()
 	var rootCmd = &cobra.Command{
-		Use:   "teleconnect",
-		Short: "Establish a Telepresence connection",
-		Long: `Establish a Telepresence connection to a specified Kubernetes namespace.
-If no namespace is specified, the current context's namespace from kubeconfig is used.
-Optionally, you can switch kubectl contexts based on a provided suffix.`,
+		Use:   cmdTeleconnect,
+		Short: cmdTeleconnectShort,
+		Long:  cmdTeleconnectLong,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			return ConnectCmd(ctx, ConnectCmdOptions{
-				KubeconfigPath: kubeconfigPath,
-				Namespace:      namespace,
-				Cluster:        cluster,
-				AlsoProxy:      alsoProxy,
+				KubeconfigPath: flags.kubeconfigPath,
+				Namespace:      flags.namespace,
+				Cluster:        flags.cluster,
+				AlsoProxy:      flags.alsoProxy,
 			})
 		},
 	}
 
-	rootCmd.PersistentFlags().StringVarP(&kubeconfigPath, "kubeconfig", "k", "", "Path to the kubeconfig file (default: $KUBECONFIG or ~/.kube/config)")
-	rootCmd.PersistentFlags().StringVarP(&namespace, "namespace", "n", "", "Namespace (current context from kubeconfig by default)")
-	rootCmd.PersistentFlags().StringVarP(&cluster, "cluster", "c", "", "Cluster name (current context from kubeconfig by default)")
-	rootCmd.PersistentFlags().StringVarP(&alsoProxy, "also-proxy", "", "", fmt.Sprintf("Also proxy CIDR (default: %s)", defaultAlsoProxyCIDR))
-
-	if alsoProxy == "" {
-		alsoProxy = defaultAlsoProxyCIDR
-	}
+	flags.parse(rootCmd)
 
 	rootCmd.SilenceUsage = true
 	rootCmd.SilenceErrors = true

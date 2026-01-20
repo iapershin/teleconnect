@@ -4,7 +4,7 @@ import (
 	"context"
 
 	"github.com/iapershin/teleconnect/internal/kube"
-	"github.com/iapershin/teleconnect/internal/telep"
+	tp "github.com/iapershin/teleconnect/internal/telep"
 )
 
 type ConnectCmdOptions struct {
@@ -20,9 +20,9 @@ func ConnectCmd(ctx context.Context, opts ConnectCmdOptions) error {
 		return err
 	}
 
-	telep.QuitSession(ctx)
+	tp.QuitSession(ctx)
 
-	return telep.Connect(ctx, telep.ConnectOptions{
+	return tp.Connect(ctx, tp.ConnectOptions{
 		Namespace: kubeSettings.Namespace,
 		Cluster:   kubeSettings.Cluster,
 		AlsoProxy: opts.AlsoProxy,

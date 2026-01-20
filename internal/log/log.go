@@ -4,10 +4,14 @@ import (
 	"github.com/fatih/color"
 )
 
-func LogSuccess(message string) {
+func Success(message string) {
 	color.New(color.FgGreen, color.Bold).Println(message)
 }
 
-func LogError(message string) {
+func Error(message string) {
 	color.New(color.FgHiRed, color.Bold).Println(message)
+}
+
+func Info(message string) {
+	color.New(color.FgHiWhite).Println(message)
 }

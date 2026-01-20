@@ -13,12 +13,12 @@ func main() {
 	ctx := context.Background()
 
 	if err := telep.Version(ctx); err != nil {
-		log.LogError(fmt.Sprintf("Error: %v", err))
+		log.Error(fmt.Sprintf("Error: %v", err))
 		return
 	}
 
 	if err := cli.Execute(ctx); err != nil {
-		log.LogError(fmt.Sprintf("Error: %v", err))
+		log.Error(fmt.Sprintf("Error: %v", err))
 		return
 	}
 }
